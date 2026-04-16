@@ -639,7 +639,7 @@ class LtxvTrainer:
             return None
 
         try:
-            raw: dict = torch.load(state_path, map_location="cpu", weights_only=False)
+            raw: dict = torch.load(state_path, map_location="cpu", weights_only=True)
             state = TrainingState.from_save_dict(raw)
             logger.info(f"📥 Loaded training state from {state_path}")
             return state
